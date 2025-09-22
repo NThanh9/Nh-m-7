@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foody - Cách làm bánh cuốn bằng chảo chống dính</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #FF9A8B 0%, #FF6B95 50%, #FF8E53 100%);
+        }
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .ingredient-list li::before {
+            content: "•";
+            color: #FF6B95;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i data-feather="heart" class="text-pink-200"></i>
+                    <h1 class="text-2xl font-bold">Foody</h1>
+                </div>
+                <nav class="hidden md:block">
+                    <ul class="flex space-x-8">
+                        <li><a href="#" class="hover:text-yellow-200 font-medium">Trang chủ</a></li>
+                        <li><a href="#" class="hover:text-yellow-200 font-medium">Món ngon</a></li>
+                        <li><a href="#" class="hover:text-yellow-200 font-medium">Vào bếp</a></li>
+                        <li><a href="#" class="hover:text-yellow-200 font-medium">Mẹo vặt</a></li>
+                        <li><a href="#" class="hover:text-yellow-200 font-medium">Liên hệ</a></li>
+                    </ul>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button class="md:hidden">
+                        <i data-feather="menu"></i>
+                    </button>
+                    <button class="bg-white text-pink-600 px-4 py-2 rounded-full font-medium hover:bg-pink-100 transition">
+                        <i data-feather="user" class="inline mr-1"></i> Đăng nhập
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="container mx-auto px-4 py-4">
+        <nav class="flex" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center">
+                    <a href="#" class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-pink-600">
+                        <i data-feather="home" class="mr-2 w-4 h-4"></i>
+                        Trang chủ
+                    </a>
+                </li>
+                <li>
+                    <div class="flex items-center">
+                        <i data-feather="chevron-right" class="w-4 h-4 text-gray-400"></i>
+                        <a href="#" class="ml-1 text-sm font-medium text-gray-700 hover:text-pink-600 md:ml-2">Vào bếp</a>
+                    </div>
+                </li>
+                <li aria-current="page">
+                    <div class="flex items-center">
+                        <i data-feather="chevron-right" class="w-4 h-4 text-gray-400"></i>
+                        <span class="ml-1 text-sm font-medium text-pink-600 md:ml-2"> Cách làm bánh cuốn tại nhà</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <article class="max-w-4xl mx-auto">
+            <!-- Recipe Header -->
+            <header class="mb-8">
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Cách làm bánh cuốn bằng chảo chống dính đơn giản tại nhà</h1>
+                <div class="flex items-center space-x-4 text-gray-600">
+                    <div class="flex items-center">
+                        <i data-feather="clock" class="mr-1 w-4 h-4"></i>
+                        <span>30 phút</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i data-feather="users" class="mr-1 w-4 h-4"></i>
+                        <span>19-20 người</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i data-feather="star" class="mr-1 w-4 h-4 text-yellow-400"></i>
+                        <span>4.8 (120 đánh giá)</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Featured Image -->
+            <div class="mb-8 rounded-xl overflow-hidden shadow-lg">
+                <img src="https://i.ytimg.com/vi/5CRLn1Bb1bg/maxresdefault.jpg" alt="Bánh cuốn chảo chống dính" class="w-full h-auto">
+            </div>
+
+            <!-- Recipe Intro -->
+            <div class="bg-pink-50 rounded-xl p-6 mb-8">
+                <p class="text-gray-700 mb-4">Bánh cuốn là món ăn truyền thống của Việt Nam, thường được làm từ bột gạo hấp mỏng, dai mềm, cuốn nhân thịt băm và mộc nhĩ, ăn kèm với nước mắm chua ngọt. Nếu không có nồi hấp chuyên dụng, bạn hoàn toàn có thể làm bánh cuốn tại nhà bằng chảo chống dính.</p>
+                <div class="flex flex-wrap gap-4">
+                    <div class="bg-white rounded-lg px-4 py-2 shadow flex items-center">
+                        <i data-feather="check-circle" class="text-green-500 mr-2"></i>
+                        <span>Dễ làm</span>
+                    </div>
+                    <div class="bg-white rounded-lg px-4 py-2 shadow flex items-center">
+                        <i data-feather="dollar-sign" class="text-blue-500 mr-2"></i>
+                        <span>Tiết kiệm</span>
+                    </div>
+                    <div class="bg-white rounded-lg px-4 py-2 shadow flex items-center">
+                        <i data-feather="heart" class="text-red-500 mr-2"></i>
+                        <span>Người mới</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ingredients -->
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i data-feather="shopping-bag" class="mr-2 text-pink-500"></i>
+                    Nguyên liệu
+                </h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-4">Phần bánh</h3>
+                        <ul class="space-y-2 ingredient-list">
+                            <li class="text-gray-700">200g bột gạo</li>
+                            <li class="text-gray-700">50g bột năng</li>
+                            <li class="text-gray-700">500ml nước lọc</li>
+                            <li class="text-gray-700">1/2 thìa cà phê muối</li>
+                            <li class="text-gray-700">1 thìa cà phê dầu ăn</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-4">Phần nhân</h3>
+                        <ul class="space-y-2 ingredient-list">
+                            <li class="text-gray-700">200g thịt nạc xay</li>
+                            <li class="text-gray-700">50g mộc nhĩ ngâm nở, băm nhuyễn</li>
+                            <li class="text-gray-700">2 củ hành khô băm nhỏ</li>
+                            <li class="text-gray-700">Gia vị: hạt nêm, tiêu, nước mắm, dầu ăn</li>
+                        </ul>
+                    </div>
+			<div>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-4">Ăn kèm</h3>
+                        <ul class="space-y-2 ingredient-list">
+                            <li class="text-gray-700">Hành phi vàng</li>
+                            <li class="text-gray-700">Chả lụa</li>
+                            <li class="text-gray-700">Rau sống</li>
+                            <li class="text-gray-700">Nước mắm pha (nước mắm, đường, chanh, ớt, tỏi)</li>
+                     </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Steps -->
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i data-feather="list" class="mr-2 text-pink-500"></i>
+                    Các bước thực hiện
+                </h2>
+                <div class="space-y-8">
+                    <!-- Step 1 -->
+                    <div class="flex" data-aos="fade-up">
+                        <div class="flex-shrink-0 mr-4">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-pink-500 text-white font-bold text-xl">1</div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Pha bột bánh</h3>
+                            <p class="text-gray-700">Cho bột gạo, bột năng vào tô lớn, thêm nước lọc từ từ vào khuấy đều cho bột tan hoàn toàn. Thêm muối và dầu  ăn vào khuấy đều. Để bột nghỉ 30 phút.</p>
+                            <div class="mt-4">
+                                <img src="https://cdn.nhathuoclongchau.com.vn/unsafe/800x0/filters:quality(95)/https://cms-prod.s3-sgn09.fptcloud.com/huong_dan_2_cach_pha_bot_banh_cuon_ngon_dung_chuan_2_4784077e21.png" alt="Pha bột bánh" class="rounded-lg shadow">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex" data-aos="fade-up">
+                        <div class="flex-shrink-0 mr-4">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-pink-500 text-white font-bold text-xl">2</div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Làm nhân bánh</h3>
+                            <p class="text-gray-700">Mộc nhĩ ngâm nở, rửa sạch thái nhỏ. Hành khô băm nhỏ. Phi thơm hành, cho thịt vào xào chín, thêm mộc nhĩ và gia vị vừa ăn. Xào khoảng 5 phút thì tắt bếp.</p>
+		<div class="mt-4">
+                                <img src="https://cdn.tgdd.vn/Files/2022/01/03/1408683/tong-hop-12-cach-lam-banh-cuon-tai-nha-ngon-nhu-ngoai-hang-202201030853031961.jpg" class="rounded-lg shadow">
+                        </div>
+			 </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flex" data-aos="fade-up">
+                        <div class="flex-shrink-0 mr-4">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-pink-500 text-white font-bold text-xl">3</div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Tráng bánh</h3>
+                            <p class="text-gray-700">Làm nóng chảo chống dính ở lửa vừa. Quét một lớp dầu mỏng, múc một muôi bột đổ vào chảo, nghiêng chảo để bột dàn đều. Đậy nắp khoảng 1 phút cho bánh chín.</p>
+                            <div class="mt-4">
+                                <img src="https://sonhung.vn/media/news/2008_cach-lam-banh-cuon-bang-chao-3.jpg" alt="Tráng bánh" class="rounded-lg shadow">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="flex" data-aos="fade-up">
+                        <div class="flex-shrink-0 mr-4">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-pink-500 text-white font-bold text-xl">4</div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Cuốn bánh</h3>
+                            <p class="text-gray-700">Khi bánh chín, dùng đũa nhẹ nhàng lột bánh ra đĩa. Cho nhân vào giữa bánh rồi cuộn lại. Làm tương tự đến khi hết bột và nhân.</p>
+                        <div class="mt-4">
+                                <img src="https://i.vietgiaitri.com/2023/8/24/mach-ban-cach-lam-banh-cuon-tu-com-nguoi-bang-chao-chong-dinh-98d-6970210.jpg" alt="Tráng bánh" class="rounded-lg shadow">
+                            </div>
+			</div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="flex" data-aos="fade-up">
+                        <div class="flex-shrink-0 mr-4">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-pink-500 text-white font-bold text-xl">5</div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Pha nước chấm</h3>
+                            <p class="text-gray-700">Pha 2 thìa nước mắm, 1 thìa đường, 1 thìa nước cốt chanh, t tỏi ớt băm và nước lọc vừa ăn. Khuấy đều cho đường tan hết.</p>
+			<div class="mt-4">
+                                <img src="https://anybuy.vn/tin-tuc/wp-content/uploads/2020/03/nuoc-cham-banh-cuon-dung-dieu.jpg" alt="Tráng bánh" class="rounded-lg shadow">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tips -->
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-8 rounded-r-lg">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i data-feather="alert-triangle" class="h-5 w-5 text-yellow-500"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-yellow-800">Mẹo nhỏ</h3>
+                        <div class="mt-2 text-sm text-yellow-700">
+                            <p>• Nếu bánh khó lột, có thể thêm chút dầu  ăn vào chảo trước khi tráng.</p>
+                            <p>• Bột quá đặc sẽ làm bánh dày, quá loãng sẽ khó cuốn.</p>
+                            <p>• Giữ lửa nhỏ để bánh chín đều và không bị cháy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+ <!-- Serving -->
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i data-feather="award" class="mr-2 text-pink-500"></i>
+                    Thành phẩm
+                </h2>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:flex-shrink-0">
+                            <img class="h-48 w-full object-cover md:w-48" src="https://bloganchoi.com/wp-content/uploads/2022/07/banh-cuon-ha-noi.jpg" alt=" alt="Bánh cuốn thành phẩm">
+                        </div>
+                        <div class="p-8">
+                            <div class="uppercase tracking-wide text-sm text-pink-600 font-semibold">Hoàn thành</div>
+                            <p class="mt-2 text-gray-700">Xếp bánh ra đĩa, rắc chút hành phi lên trên. Dọn kèm nước chấm, rau sống và chả lụa. Bánh cuốn chảo chống dính có thể  ăn nóng hoặc nguội đều ngon.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Serving -->
+            <section class="mb-12">
+                <h2 class="text-2x1 font-bold text-gray-800 mb-6 flex items-center">
+                    <i data-feather="award" class="mr-2 text-pink-500"></i>
+                    Gợi ý
+                </h2>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:flex-shrink-0">
+                            <img class="h-55 w-full object-cover md:w-52" src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nood9jTzayQBXn0y1f3GDYwZeVjKVYy_Pkwtv9KKrGCoEM2B-ym998RG-SX5O7O9UHEFQgc5j3eLCwPpcz4S_5LZYZcZj-2v4Rsa_eSSg6XqVL0hNEuervwmOHt1S_8hD5HgZ572X7amJA=w408-h544-k-no" alt="Bánh cuốn thành phẩm">
+                        </div>
+                        <div class="p-8">
+                            <div class="uppercase tracking-wide text-sm text-pink-600 font-semibold">Tiệm bánh cuốn Như Thảo</div>
+                            <p class="mt-2 text-gray-700">Nếu như việc tự làm bánh cuốn tại nhà khiến bạn tốn nhiều thời gian và chưa chắc đạt được hương vị như mong muốn, thì một lựa chọn hợp lý hơn chính là ghé ngay tiệm Bánh cuốn Như Thảo. Tại đây, bạn sẽ được thưởng thức bánh cuốn mềm thơm, nóng hổi vừa tráng, hòa quyện cùng chả ngon, rau tươi và nước mắm đậm đà chuẩn vị.</p>
+                            <div class="uppercase tracking-wide text-sm text-pink-600 font-semibold">Địa chỉ </div>
+			<p class="mt-2 text-gray-700">31B Nguyễn Văn Cừ, Phường 1, Quận 5, TP. HCM </p>
+                            <div class="uppercase tracking-wide text-sm text-pink-600 font-semibold">Thời gian </div>
+			<p class="mt-2 text-gray-700"> Hàng ngày (6h - 14h) </p>
+
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+                 <!-- Related Recipes -->
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Công thức liên quan</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Recipe 1 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md recipe-card transition duration-300">
+                        <img class="w-full h-48 object-cover" src="https://daotaobeptruong.vn/wp-content/uploads/2020/01/banh-xeo-mien-tay.jpg" alt="Bánh xèo">
+                        <div class="p-6">
+                            <div class="text-xs font-semibold text-pink-600 uppercase tracking-wide">Món Việt</div>
+                            <h3 class="text-lg font-semibold text-gray-800 mt-1">Bánh xèo giòn rụm</h3>
+                            <p class="mt-2 text-gray-600 text-sm">Cách làm bánh xèo miền Nam với nước cốt dừa thơm ngon</p>
+                            <div class="mt-4 flex items-center">
+                                <div class="flex items-center text-yellow-400">
+                                    <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <span class="ml-2 text-gray-600 text-sm">4.9 (87)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe 2 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md recipe-card transition duration-300">
+                        <img class="w-full h-48 object-cover" src="https://static.vinwonders.com/production/05AUwPZc-pho-cuon-ha-noi-banner.jpg" alt="Phở cuốn">
+                        <div class="p-6">
+                            <div class="text-xs font-semibold text-pink-600 uppercase tracking-wide">Món Hà Nội</div>
+                            <h3 class="text-lg font-semibold text-gray-800 mt-1">Phở cuốn thập cẩm</h3>
+                            <p class="mt-2 text-gray-600 text-sm">Cách cuốn phở với thịt bò và rau sống đúng điệu Hà Thành</p>
+                            <div class="mt-4 flex items-center">
+                                <div class="flex items-center text-yellow-400">
+                                    <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-feather="star" class="w-4 h-4"></i>
+                                </div>
+                                <span class="ml-2 text-gray-600 text-sm">4.5 (65)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe 3 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md recipe-card transition duration-300">
+                        <img class="w-full h-48 object-cover" src="https://cuonviet.food/wp-content/uploads/2024/10/a.jpg" alt="Gỏi cuốn">
+                        <div class="p-6">
+                            <div class="text-xs font-semibold text-pink-600 uppercase tracking-wide">Món thanh</div>
+                            <h3 class="text-lg font-semibold text-gray-800 mt-1">Gỏi cuốn tôm thịt</h3>
+                            <p class="mt-2 text-gray-600 text-sm">Cách làm gỏi cuốn truyền thống với nước chấm đậm đà</p>
+                            <div class="mt-4 flex items-center">
+                                <div class="flex items-center text-yellow-400">
+                                    <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <span class="ml-2 text-gray-600 text-sm">5.0 (102)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comments -->
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Đánh giá</h2>
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="flex-1">
+                            <h3 class="text-lg font-semibold text-gray-800">Bạn nghĩ gì về công thức này?</h3>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="flex items-center mr-4">
+                                <i data-feather="star" class="w-6 h-6 text-yellow-400 cursor-pointer hover:text-yellow-500"></i>
+                                <i data-feather="star" class="w-6 h-6 text-yellow-400 cursor-pointer hover:text-yellow-500"></i>
+                                <i data-feather="star" class="w-6 h-6 text-yellow-400 cursor-pointer hover:text-yellow-500"></i>
+                                <i data-feather="star" class="w-6 h-6 text-yellow-400 cursor-pointer hover:text-yellow-500"></i>
+                                <i data-feather="star" class="w-6 h-6 text-gray-300 cursor-pointer hover:text-yellow-500"></i>
+                            </div>
+                            <button class="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-full font-medium transition">
+                                Gửi đánh giá
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Comment List -->
+                    <div class="space-y-6">
+                        <!-- Comment 1 -->
+                        <div class="flex">
+                            <div class="flex-shrink-0 mr-4">
+                                <img class="h-10 w-10 rounded-full" src="http://static.photos/people/200x200/1" alt="User avatar">
+                            </div>
+                            <div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <div class="flex items-center mb-2">
+                                        <h4 class="font-semibold text-gray-800 mr-2">Nguyễn Thị Mai</h4>
+                                        <div class="flex items-center text-yellow-400">
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-700">Mình đã làm theo công thức này và thành công ngay lần đầu tiên. Bánh mềm, không bị rách khi cuốn. Cả nhà đều khen ngon!</p>
+                                    <div class="mt-2 text-sm text-gray-500">2 ngày trước</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comment 2 -->
+                        <div class="flex">
+                            <div class="flex-shrink-0 mr-4">
+                                <img class="h-10 w-10 rounded-full" src="http://static.photos/people/200x200/2" alt="User avatar">
+                            </div>
+                            <div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <div class="flex items-center mb-2">
+                                        <h4 class="font-semibold text-gray-800 mr-2">Trần Văn Nam</h4>
+                                        <div class="flex items-center text-yellow-400">
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-700">Bánh ngon nhưng mình thấy hơi mỏng, lần sau sẽ điều chỉnh lượng bột nhiều hơn một chút. Cảm ơn Foody đã chia sẻ!</p>
+                                    <div class="mt-2 text-sm text-gray-500">1 tuần trước</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i data-feather="heart" class="text-pink-400 mr-2"></i>
+                        Foody
+                    </h3>
+                    <p class="text-gray-400">Chia sẻ công thức nấu ăn ngon, dễ làm cho mọi gia đình Việt.</p>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i data-feather="youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Danh mục</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Món Việt</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Món Á</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Món Âu</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Đồ uống</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Bánh ngọt</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Hỗ trợ</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Câu hỏi thường gặp</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Liên hệ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Chính sách bảo mật</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Điều khoản sử dụng</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Đăng ký nhận tin</h4>
+                    <p class="text-gray-400 mb-4">Nhận công thức mới nhất qua email</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email của bạn" class="px-4 py-2 rounded-l-lg focus:outline-none text-gray-800 w-full">
+                        <button class="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-r-lg">
+                            <i data-feather="send"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2025 Foody. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>AOS.init();</script>
+    <script>feather.replace();</script>
+</body>
+</html>
